@@ -12,6 +12,22 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="a11y-toolbar" role="region" aria-label="WCAG 2.1 AA Accessibility Controls">
+    <div class="a11y-inner">
+      <span class="a11y-label">WCAG 2.1 AA Accessibility:</span>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Text size">
+          <button type="button" class="a11y-btn active" data-a11y-font="100" aria-pressed="true">A 100%</button>
+          <button type="button" class="a11y-btn" data-a11y-font="115" aria-pressed="false">A+ 115%</button>
+          <button type="button" class="a11y-btn" data-a11y-font="130" aria-pressed="false">A++ 130%</button>
+        </div>
+        <button type="button" class="a11y-btn" id="a11y-contrast" aria-pressed="false">High Contrast</button>
+        <button type="button" class="a11y-btn" id="a11y-focus" aria-pressed="false">Focus Outlines</button>
+        <button type="button" class="a11y-btn" id="a11y-motion" aria-pressed="false">Reduce Motion</button>
+        <button type="button" class="a11y-btn" id="a11y-reset">Reset</button>
+      </div>
+    </div>
+  </div>
   <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Subtle DynamicDuo LLC Prototype Banner -->
@@ -341,7 +357,7 @@
 
   <!-- Artifact Detail Modal -->
   <div id="object-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog inspector-drawer">
       <div class="modal-header">
         <div>
           <div id="modal-id" class="record-id"></div>
@@ -367,6 +383,11 @@
 
         <div>
           <p id="modal-summary" style="margin-top:0;color:var(--walnut);"></p>
+                    <div class="schema-bar" role="tablist" aria-label="Metadata schema view">
+            <button type="button" role="tab" class="schema-tab active" data-meta-schema="standard" aria-selected="true">Archival Overview</button>
+            <button type="button" role="tab" class="schema-tab" data-meta-schema="dc" aria-selected="false">Dublin Core (dc:*)</button>
+            <button type="button" role="tab" class="schema-tab" data-meta-schema="ca" aria-selected="false">CollectiveAccess (ca_objects)</button>
+          </div>
           <dl id="modal-meta-dl" class="meta-dl"></dl>
 
           <div class="citation-box">
@@ -378,7 +399,11 @@
               <button type="button" role="tab" data-cite-fmt="bibtex" aria-selected="false">BibTeX</button>
             </div>
             <p id="citation-output" class="citation-text"></p>
-            <button type="button" class="btn-primary" id="copy-citation-btn" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">Copy Citation</button>
+            <div class="export-actions-row">
+              <button type="button" class="btn-primary" id="copy-citation-btn" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">Copy Citation</button>
+              <button type="button" class="btn-secondary" id="download-citation-btn" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Download Citation (.txt)</button>
+              <button type="button" class="btn-secondary" id="download-json-btn" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Export Metadata (.json)</button>
+            </div>
           </div>
         </div>
       </div>

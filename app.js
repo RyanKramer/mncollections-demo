@@ -29,6 +29,7 @@
     activeModalObjectId: null,
     zoomLevel: 1,
     citationFormat: "chicago",
+    metaSchema: "standard",
     syncSites: DATA.contributors.map((c) => ({ ...c })),
     syncLogs: [
       "[16:15:02 CT] SYNC OK   mvhm (UMN Veterinary History Museum) — 1,224 public / 7,200 Providence records verified (18s).",
@@ -643,17 +644,7 @@
     document.getElementById("modal-alt-text").textContent = obj.altText;
     document.getElementById("modal-summary").textContent = obj.summary;
 
-    document.getElementById("modal-meta-dl").innerHTML = `
-      <dt>Accession ID</dt><dd style="font-family:var(--mono);">${escapeHtml(obj.id)}</dd>
-      <dt>Contributor</dt><dd>${escapeHtml(obj.contributor)}</dd>
-      <dt>County</dt><dd>${escapeHtml(obj.county)}</dd>
-      <dt>Date</dt><dd>${obj.year} (${escapeHtml(obj.decade)})</dd>
-      <dt>Creator / Entity</dt><dd>${escapeHtml(obj.creator)}</dd>
-      <dt>Medium</dt><dd>${escapeHtml(obj.medium)}</dd>
-      <dt>Dimensions</dt><dd>${escapeHtml(obj.dimensions)}</dd>
-      <dt>Provenance</dt><dd>${escapeHtml(obj.provenance)}</dd>
-      <dt>Rights Statement</dt><dd>${escapeHtml(obj.rights)}</dd>
-    `;
+    renderModalMetadata(obj);
 
     renderCitation(obj);
     const backdrop = document.getElementById("object-modal");
@@ -910,4 +901,158 @@
     readUrlState();
     renderAll();
   });
+
+  function renderModalMetadata(obj) {
+    const dl = document.getElementById("modal-meta-dl");
+    if (!dl || !obj) return;
+    document.querySelectorAll("[data-meta-schema]").forEach((b) => {
+      const active = b.getAttribute("data-meta-schema") === state.metaSchema;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    if (state.metaSchema === "dc") {
+      dl.innerHTML = `
+        <dt>dc:identifier</dt><dd style="font-family:var(--mono);">${escapeHtml(obj.id)}</dd>
+        <dt>dc:title</dt><dd>${escapeHtml(obj.title)}</dd>
+        <dt>dc:creator</dt><dd>${escapeHtml(obj.creator)}</dd>
+        <dt>dc:date</dt><dd>${obj.year} (${escapeHtml(obj.decade)})</dd>
+        <dt>dc:type</dt><dd>${escapeHtml(obj.type)}</dd>
+        <dt>dc:format</dt><dd>${escapeHtml(obj.medium)} · ${escapeHtml(obj.dimensions)}</dd>
+        <dt>dc:coverage</dt><dd>${escapeHtml(obj.county)}, Minnesota</dd>
+        <dt>dc:publisher</dt><dd>${escapeHtml(obj.contributor)} via MALHM MNCollections</dd>
+        <dt>dc:rights</dt><dd>${escapeHtml(obj.rights)}</dd>
+        <dt>dc:source</dt><dd>${escapeHtml(obj.provenance)}</dd>
+      `;
+    } else if (state.metaSchema === "ca") {
+      dl.innerHTML = `
+        <dt>ca_objects.idno</dt><dd style="font-family:var(--mono);">${escapeHtml(obj.id)}</dd>
+        <dt>ca_objects.preferred_labels</dt><dd>${escapeHtml(obj.title)}</dd>
+        <dt>ca_objects.type_id</dt><dd>${escapeHtml(obj.type)}</dd>
+        <dt>ca_entities.creator</dt><dd>${escapeHtml(obj.creator)}</dd>
+        <dt>ca_objects.date_created</dt><dd>${obj.year}</dd>
+        <dt>ca_objects.work_medium</dt><dd>${escapeHtml(obj.medium)}</dd>
+        <dt>ca_objects.dimensions</dt><dd>${escapeHtml(obj.dimensions)}</dd>
+        <dt>ca_collections.institution</dt><dd>${escapeHtml(obj.contributor)}</dd>
+        <dt>ca_places.county</dt><dd>${escapeHtml(obj.county)}</dd>
+        <dt>ca_objects.provenance</dt><dd>${escapeHtml(obj.provenance)}</dd>
+        <dt>ca_objects.rights_statement</dt><dd>${escapeHtml(obj.rights)}</dd>
+      `;
+    } else {
+      dl.innerHTML = `
+        <dt>Accession ID</dt><dd style="font-family:var(--mono);">${escapeHtml(obj.id)}</dd>
+        <dt>Contributing Society</dt><dd>${escapeHtml(obj.contributor)}</dd>
+        <dt>Minnesota County</dt><dd>${escapeHtml(obj.county)}</dd>
+        <dt>Date</dt><dd>${obj.year} (${escapeHtml(obj.decade)})</dd>
+        <dt>Creator / Entity</dt><dd>${escapeHtml(obj.creator)}</dd>
+        <dt>Medium</dt><dd>${escapeHtml(obj.medium)}</dd>
+        <dt>Dimensions</dt><dd>${escapeHtml(obj.dimensions)}</dd>
+        <dt>Provenance</dt><dd>${escapeHtml(obj.provenance)}</dd>
+        <dt>Rights Statement</dt><dd>${escapeHtml(obj.rights)}</dd>
+      `;
+    }
+  }
+
+  document.querySelectorAll("[data-meta-schema]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.metaSchema = btn.getAttribute("data-meta-schema");
+      const obj = DATA.objects.find((o) => o.id === state.activeModalObjectId);
+      if (obj) renderModalMetadata(obj);
+    });
+  });
+
+  function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  const dlCiteBtn = document.getElementById("download-citation-btn");
+  if (dlCiteBtn) {
+    dlCiteBtn.addEventListener("click", () => {
+      const obj = DATA.objects.find((o) => o.id === state.activeModalObjectId);
+      if (!obj) return;
+      const text = document.getElementById("citation-output").textContent || "";
+      triggerDownload(`mncollections-${obj.id.replace(/[^a-zA-Z0-9_-]/g, "_")}-citation.txt`, text + "\n", "text/plain;charset=utf-8");
+    });
+  }
+
+  const dlJsonBtn = document.getElementById("download-json-btn");
+  if (dlJsonBtn) {
+    dlJsonBtn.addEventListener("click", () => {
+      const obj = DATA.objects.find((o) => o.id === state.activeModalObjectId);
+      if (!obj) return;
+      const payload = {
+        schema: ["DublinCore-1.1", "CollectiveAccess-Providence"],
+        note: "Illustrative MNCollections.org archival record exported from DynamicDuo LLC prototype",
+        dublinCore: {
+          "dc:identifier": obj.id,
+          "dc:title": obj.title,
+          "dc:creator": obj.creator,
+          "dc:date": String(obj.year),
+          "dc:type": obj.type,
+          "dc:format": obj.medium,
+          "dc:coverage": obj.county + ", Minnesota",
+          "dc:publisher": obj.contributor,
+          "dc:rights": obj.rights,
+          "dc:description": obj.summary
+        },
+        collectiveAccess: {
+          "ca_objects.idno": obj.id,
+          "ca_objects.preferred_labels": obj.title,
+          "ca_entities.creator": obj.creator,
+          "ca_objects.dimensions": obj.dimensions,
+          "ca_objects.provenance": obj.provenance,
+          "ca_collections.contributing_institution": obj.contributor,
+          "ca_places.county": obj.county
+        }
+      };
+      triggerDownload(`mncollections-${obj.id.replace(/[^a-zA-Z0-9_-]/g, "_")}-metadata.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    });
+  }
+
+  // Persistent WCAG 2.1 AA Toolbar
+  document.querySelectorAll("[data-a11y-font]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.documentElement.setAttribute("data-a11y-font", btn.dataset.a11yFont);
+      document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+  function wireMnToggle(id, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", () => {
+      const on = document.documentElement.classList.toggle(cls);
+      el.setAttribute("aria-pressed", String(on));
+    });
+  }
+  wireMnToggle("a11y-contrast", "a11y-high-contrast");
+  wireMnToggle("a11y-focus", "a11y-enhanced-focus");
+  wireMnToggle("a11y-motion", "a11y-reduce-motion");
+  const mnReset = document.getElementById("a11y-reset");
+  if (mnReset) {
+    mnReset.addEventListener("click", () => {
+      document.documentElement.removeAttribute("data-a11y-font");
+      document.documentElement.classList.remove("a11y-high-contrast", "a11y-enhanced-focus", "a11y-reduce-motion");
+      document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+        const active = b.dataset.a11yFont === "100";
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      ["a11y-contrast", "a11y-focus", "a11y-motion"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("aria-pressed", "false");
+      });
+    });
+  }
+
 })();
