@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNCollections.org — Minnesota Local History Digital Collections (Redesign Prototype)</title>
+  <meta name="description" content="WCAG 2.2 AA redesign prototype for MNCollections.org, the statewide CollectiveAccess digital collections portal of the Minnesota Alliance of Local History Museums (MALHM)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Subtle DynamicDuo LLC Prototype Banner -->
+  <div class="proto-bar" role="region" aria-label="Prototype notice">
+    <div class="proto-bar-inner">
+      <div class="proto-badge">
+        <span class="proto-pill">Interactive Prototype</span>
+        <span>Built by <strong>DynamicDuo LLC</strong> for Minnesota Alliance of Local History Museums (MALHM) · WCAG 2.2 Level AA</span>
+      </div>
+      <div class="proto-links">
+        <button type="button" data-nav="sync">Staff Sync Monitor Demo</button>
+        <button type="button" data-nav="guide">WCAG 2.2 AA &amp; MVHM Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#view=explore" data-nav="explore">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">MNCollections.org</span>
+          <span class="brand-sub">Minnesota Alliance of Local History Museums</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn" data-nav="explore" aria-current="page">Explore Collections</button>
+        <button type="button" class="nav-btn" data-nav="galleries">Featured Galleries</button>
+        <button type="button" class="nav-btn" data-nav="contributors">Contributing Museums</button>
+        <button type="button" class="nav-btn" data-nav="sync">Data Sync Monitor</button>
+        <button type="button" class="nav-btn" data-nav="guide">Contributor Guide</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Collection search">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">CollectiveAccess Minnesota · Statewide Discovery Portal</div>
+        <h1>Discover Minnesota’s Local History Across Nearly 70 Museums &amp; Archives</h1>
+        <p class="lead">
+          Search photographs, manuscripts, historic artifacts, maps, and oral histories preserved by local historical societies across Minnesota—redesigned for WCAG 2.2 AA accessibility, reliable back-button navigation, and unified Object &amp; Entity discovery.
+        </p>
+
+        <form id="hero-search-form" class="search-shell" role="search" aria-label="Search MNCollections">
+          <label for="hero-search-mode" class="sr-only">Search scope</label>
+          <select id="hero-search-mode" class="search-mode-select">
+            <option value="objects">Collection Objects</option>
+            <option value="entities">Entities (People &amp; Orgs)</option>
+          </select>
+          <label for="hero-search-input" class="sr-only">Search keywords</label>
+          <input id="hero-search-input" class="search-input" type="search" placeholder="Search by keyword, museum, county, accession ID, or person…" />
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+
+        <div class="hero-quick-links">
+          <span>Try:</span>
+          <button type="button" class="quick-chip" data-quick-pilot="1">★ MVHM WCAG 2.2 AA Pilot</button>
+          <button type="button" class="quick-chip" data-quick-query="Duluth">Duluth Harbor</button>
+          <button type="button" class="quick-chip" data-quick-query="Winter Carnival">Winter Carnival</button>
+          <button type="button" class="quick-chip" data-quick-query="Pomeroy">Dr. Ben Pomeroy</button>
+          <button type="button" class="btn-ghost" id="toggle-adv-btn" aria-expanded="false" aria-controls="adv-panel">Advanced Search ▾</button>
+        </div>
+      </div>
+
+      <aside class="stats-card" aria-label="Portal summary">
+        <h2>CollectiveAccess Minnesota at a Glance</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">~70</div>
+            <div class="stat-label">Member Museums &amp; Societies</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1.5M+</div>
+            <div class="stat-label">Cataloged Providence Objects</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">WCAG 2.2</div>
+            <div class="stat-label">Level AA Accessible Design</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1,224</div>
+            <div class="stat-label">MVHM Pilot Public Records</div>
+          </div>
+        </div>
+        <div class="mvhm-callout">
+          <strong>Accessibility Pilot Benchmark:</strong> Featuring the University of Minnesota’s <strong>Minnesota Veterinary History Museum (MVHM)</strong> (~7,200 Providence / 1,224 shared records) as the statewide model for WCAG 2.2 AA compliance.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main-content" tabindex="-1">
+    <!-- VIEW 1: EXPLORE COLLECTIONS -->
+    <section id="view-explore" class="view-section active" aria-labelledby="explore-heading">
+      <div class="container">
+        <h2 id="explore-heading" class="sr-only">Explore Collections</h2>
+
+        <!-- Expanded Advanced Search Form (Objects & Entities) -->
+        <div id="adv-panel" class="adv-panel" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:1.08rem;">Advanced Search — Collection Objects &amp; Entities</h3>
+            <span style="font-size:0.84rem;color:var(--umber);">URL state preserved automatically for reliable browser Back/Forward navigation</span>
+          </div>
+          <div class="adv-grid">
+            <div class="field-group">
+              <label for="adv-accession">Accession / Catalog ID</label>
+              <input id="adv-accession" type="text" placeholder="e.g., MVHM.1912.044" />
+            </div>
+            <div class="field-group">
+              <label for="adv-year-from">Year From</label>
+              <input id="adv-year-from" type="number" min="1800" max="2026" placeholder="1850" />
+            </div>
+            <div class="field-group">
+              <label for="adv-year-to">Year To</label>
+              <input id="adv-year-to" type="number" min="1800" max="2026" placeholder="2026" />
+            </div>
+            <div class="field-group">
+              <label for="adv-rights">Rights Statement</label>
+              <select id="adv-rights">
+                <option value="">Any Rights Status</option>
+                <option value="Public Domain">Public Domain</option>
+                <option value="Educational Use">Educational Use Permitted</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:14px;">
+            <div style="display:flex;gap:18px;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;cursor:pointer;">
+                <input id="adv-pilot" type="checkbox" style="width:18px;height:18px;accent-color:var(--lake);" />
+                <span>MVHM WCAG 2.2 AA Pilot Records Only</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;cursor:pointer;">
+                <input id="adv-highres" type="checkbox" style="width:18px;height:18px;accent-color:var(--lake);" />
+                <span>Has High-Resolution Media</span>
+              </label>
+            </div>
+            <button type="button" class="btn-primary" id="apply-adv-btn">Apply Advanced Filters</button>
+          </div>
+        </div>
+
+        <div class="explorer-layout">
+          <!-- Facet Sidebar -->
+          <aside id="facet-sidebar" class="facet-sidebar" aria-label="Filter collection results">
+            <div class="facet-header">
+              <h2>Refine Results</h2>
+              <button type="button" class="btn-ghost" id="clear-facets-btn" style="min-height:36px;padding:4px 8px;font-size:0.84rem;">Clear All</button>
+            </div>
+
+            <details class="facet-group" open>
+              <summary>Minnesota County</summary>
+              <div id="facet-counties" class="facet-options"></div>
+            </details>
+
+            <details class="facet-group" open>
+              <summary>Contributing Museum</summary>
+              <div id="facet-contributors" class="facet-options"></div>
+            </details>
+
+            <details class="facet-group" open>
+              <summary>Era / Decade</summary>
+              <div id="facet-decades" class="facet-options"></div>
+            </details>
+
+            <details class="facet-group" open>
+              <summary>Object / Media Type</summary>
+              <div id="facet-types" class="facet-options"></div>
+            </details>
+          </aside>
+
+          <!-- Results Area -->
+          <div>
+            <div class="results-toolbar">
+              <div id="results-count" class="results-count" aria-live="polite"></div>
+              <div class="toolbar-controls">
+                <label for="sort-select" class="sr-only">Sort results</label>
+                <select id="sort-select">
+                  <option value="relevance">Sort: Curated Relevance</option>
+                  <option value="year-asc">Date: Oldest First</option>
+                  <option value="year-desc">Date: Newest First</option>
+                  <option value="title">Title: A–Z</option>
+                  <option value="museum">Museum: A–Z</option>
+                </select>
+                <div class="view-toggle" role="group" aria-label="Display mode">
+                  <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+                  <button type="button" data-layout="list" aria-pressed="false">List</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+            <div id="results-container" class="records-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FEATURED GALLERIES -->
+    <section id="view-galleries" class="view-section" aria-labelledby="galleries-heading">
+      <div class="container">
+        <div class="mode-bar">
+          <div>
+            <div class="eyebrow">Curated Exhibitions · Multiple Display Modes</div>
+            <h2 id="galleries-heading" style="margin-bottom:4px;">Featured Galleries</h2>
+            <p style="margin:0;color:var(--umber);">Switch seamlessly between Exhibition Grid, Editorial Story Slideshow, and Chronological Timeline views.</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Gallery display mode">
+            <button type="button" data-gallery-mode="grid" aria-pressed="true">Exhibition Grid</button>
+            <button type="button" data-gallery-mode="story" aria-pressed="false">Editorial Story</button>
+            <button type="button" data-gallery-mode="timeline" aria-pressed="false">Timeline</button>
+          </div>
+        </div>
+        <div id="galleries-stage"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CONTRIBUTING MUSEUMS -->
+    <section id="view-contributors" class="view-section" aria-labelledby="contributors-heading">
+      <div class="container">
+        <div class="eyebrow">Statewide Network · Nearly 70 Organizations</div>
+        <h2 id="contributors-heading" style="margin-bottom:6px;">Contributing Museums &amp; Historical Societies</h2>
+        <p style="color:var(--umber);max-width:72ch;margin-top:0;margin-bottom:24px;">
+          Each member organization now receives a responsive, searchable contributor profile with scoped collection search, clear sync health indicators, and accessibility readiness tracking.
+        </p>
+        <div id="contributors-stage"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DATA SYNC MONITOR (MALHM STAFF TOOL) -->
+    <section id="view-sync" class="view-section" aria-labelledby="sync-heading">
+      <div class="container">
+        <div class="eyebrow">MALHM Staff Operations Tool · CollectiveAccess Sync</div>
+        <h2 id="sync-heading" style="margin-bottom:6px;">Data Synchronization Monitor &amp; Force Re-Sync</h2>
+        <p style="color:var(--umber);max-width:76ch;margin-top:0;margin-bottom:24px;">
+          Built for MALHM’s small team (no dedicated IT staff required): track automated sync status across all ~70 Providence instances, spot stale or errored feeds immediately, and trigger one-click site or individual record re-syncs.
+        </p>
+
+        <div class="sync-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <h3 style="margin:0;font-size:1.1rem;">Connected CollectiveAccess Providence Feeds</h3>
+            <span class="status-pill status-ok">XML Sitemap &amp; Bot-Filter Rules Active</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Member Institution</th>
+                  <th>Sync Health</th>
+                  <th>Public / Providence</th>
+                  <th>Last Sync &amp; Diagnostics</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sync-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sync-panel">
+          <h3 style="margin-top:0;font-size:1.05rem;">Force Re-Sync Specific Record IDs</h3>
+          <form id="resync-records-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <label for="resync-record-ids" class="sr-only">Enter comma-separated CollectiveAccess record IDs</label>
+            <input id="resync-record-ids" type="text" placeholder="e.g., MVHM.1912.044, OTCHS.1896.224" style="flex:1;min-width:240px;min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius);" />
+            <button type="submit" class="btn-primary">Force Re-Sync Selected Records</button>
+          </form>
+          <h4 style="font-family:var(--sans);font-size:0.86rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--umber);margin-bottom:8px;">Live Sync Audit Log</h4>
+          <pre id="sync-log" class="sync-log" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CONTRIBUTOR & ACCESSIBILITY GUIDE -->
+    <section id="view-guide" class="view-section" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="eyebrow">Onboarding, Accessibility &amp; SEO</div>
+        <h2 id="guide-heading" style="margin-bottom:6px;">Member Museum Guide &amp; WCAG 2.2 AA Standard</h2>
+        <p style="color:var(--umber);max-width:74ch;margin-top:0;margin-bottom:24px;">
+          Practical documentation and volunteer-friendly checklists modeled on the University of Minnesota’s Minnesota Veterinary History Museum (MVHM) accessibility pilot.
+        </p>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>1. WCAG 2.2 Level AA Portal Compliance</h3>
+            <p style="font-size:0.92rem;color:var(--umber);">Engineered into the Pawtucket theme and verified with automated + manual screen-reader audits.</p>
+            <ul class="checklist">
+              <li>Minimum 4.5:1 normal text &amp; 3:1 UI component contrast</li>
+              <li>Visible focus rings &amp; full keyboard navigation (no focus traps)</li>
+              <li>44×44px minimum touch targets &amp; responsive mobile reflow</li>
+              <li>Semantic landmarks, ARIA live announcements, &amp; skip links</li>
+              <li>Mandatory alt-text fields &amp; VTT transcripts for oral histories</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>2. MVHM Accessibility Pilot Model</h3>
+            <p style="font-size:0.92rem;color:var(--umber);">Using MVHM’s 1,224 public records (~7,200 Providence records) as the statewide blueprint.</p>
+            <ul class="checklist">
+              <li>Automated audit of missing alt-text &amp; empty captions</li>
+              <li>Reusable Providence metadata template for accessible descriptions</li>
+              <li>UMN Digital Accessibility Office (DAO) verification checklist</li>
+              <li>Step-by-step training guide for all ~70 MALHM member sites</li>
+              <li>Quarterly accessibility regression report for MALHM staff</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h3>3. SEO, Sitemaps &amp; Bot Filtering</h3>
+            <p style="font-size:0.92rem;color:var(--umber);">Helping researchers discover Minnesota history on search engines while protecting MALHM servers.</p>
+            <ul class="checklist">
+              <li>Auto-generated sharded XML sitemaps for 1.5M+ records</li>
+              <li>Schema.org VisualArtwork, ArchiveComponent &amp; Museum JSON-LD</li>
+              <li>Tuned robots.txt &amp; Nginx/Apache rate-limiting for scraper bots</li>
+              <li>Clean canonical URLs &amp; preserved browser back-button history</li>
+              <li>Training handbook for MALHM staff &amp; member volunteers</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Artifact Detail Modal -->
+  <div id="object-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modal-id" class="record-id"></div>
+          <h2 id="modal-title" style="margin:2px 0 0;font-size:1.35rem;"></h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn-secondary" aria-label="Close record detail">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="zoom-stage">
+            <div id="modal-zoom-inner" class="zoom-inner"></div>
+          </div>
+          <div class="zoom-controls" role="group" aria-label="Image zoom controls">
+            <button type="button" class="btn-secondary" id="zoom-in">Zoom In (+)</button>
+            <button type="button" class="btn-secondary" id="zoom-out">Zoom Out (−)</button>
+            <button type="button" class="btn-secondary" id="zoom-reset">Reset</button>
+          </div>
+          <div style="margin-top:14px;padding:12px 14px;background:var(--linen);border:1px solid var(--border);border-radius:var(--radius);font-size:0.86rem;">
+            <strong style="color:var(--lake-dark);">WCAG 2.2 AA Extended Visual Description (Alt-Text):</strong>
+            <p id="modal-alt-text" style="margin:4px 0 0;color:var(--umber);"></p>
+          </div>
+        </div>
+
+        <div>
+          <p id="modal-summary" style="margin-top:0;color:var(--walnut);"></p>
+          <dl id="modal-meta-dl" class="meta-dl"></dl>
+
+          <div class="citation-box">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Cite This Record</strong>
+            <div class="citation-tabs" role="tablist" aria-label="Citation format">
+              <button type="button" role="tab" data-cite-fmt="chicago" aria-selected="true">Chicago</button>
+              <button type="button" role="tab" data-cite-fmt="mla" aria-selected="false">MLA</button>
+              <button type="button" role="tab" data-cite-fmt="apa" aria-selected="false">APA</button>
+              <button type="button" role="tab" data-cite-fmt="bibtex" aria-selected="false">BibTeX</button>
+            </div>
+            <p id="citation-output" class="citation-text"></p>
+            <button type="button" class="btn-primary" id="copy-citation-btn" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">Copy Citation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>MNCollections.org Redesign Prototype</h3>
+          <p>
+            Prepared by <strong>DynamicDuo LLC</strong> in response to the Minnesota Alliance of Local History Museums (MALHM) Request for Proposals for the Redesign of MNCollections.org.
+          </p>
+          <p style="font-size:0.84rem;">
+            CollectiveAccess is open-source software licensed under GNU GPL v3 by Whirl-i-Gig. All custom theme, accessibility, and sync tooling developed for MALHM will be delivered under an unrestricted, non-terminable license.
+          </p>
+        </div>
+        <div>
+          <h3>RFP Highlights Demonstrated</h3>
+          <ul>
+            <li>WCAG 2.2 Level AA Accessibility</li>
+            <li>MVHM (UMN) Pilot Integration</li>
+            <li>Object &amp; Entity Advanced Search</li>
+            <li>Fixed Browser Back-Button State</li>
+            <li>Multi-Mode Featured Galleries</li>
+            <li>Data Sync Monitor &amp; Force Re-Sync</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Proposing Vendor</h3>
+          <ul>
+            <li><strong>DynamicDuo LLC</strong></li>
+            <li>Ryan Kramer, Owner &amp; Principal Developer</li>
+            <li>ryan@dynamicduo.io · (937) 217-3970</li>
+            <li>Eagle Mountain, UT (Ohio LLC)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Interactive Prototype · Sample dataset for evaluation purposes</span>
+        <span>Built with semantic HTML, accessible ARIA landmarks, and zero tracking</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
