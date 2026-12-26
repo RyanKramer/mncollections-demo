@@ -58,7 +58,11 @@
           <span class="brand-sub">Minnesota Alliance of Local History Museums</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="mobile-menu-label">Menu</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
         <button type="button" class="nav-btn" data-nav="explore" aria-current="page">Explore Collections</button>
         <button type="button" class="nav-btn" data-nav="galleries">Featured Galleries</button>
         <button type="button" class="nav-btn" data-nav="contributors">Contributing Museums</button>
@@ -224,7 +228,7 @@
               </div>
             </div>
 
-            <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+            <div id="active-filters" class="active-filters" role="group" aria-label="Active filters"></div>
             <div id="results-container" class="records-grid"></div>
           </div>
         </div>

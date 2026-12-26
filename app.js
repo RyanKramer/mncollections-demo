@@ -745,6 +745,32 @@
       });
     });
 
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mainNav = document.getElementById("main-nav");
+    const setMobileMenu = (open) => {
+      if (!mobileMenuBtn || !mainNav) return;
+      mainNav.classList.toggle("open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      const lbl = mobileMenuBtn.querySelector(".mobile-menu-label");
+      if (lbl) lbl.textContent = open ? "Close" : "Menu";
+    };
+    if (mobileMenuBtn && mainNav) {
+      mobileMenuBtn.addEventListener("click", () => {
+        setMobileMenu(mobileMenuBtn.getAttribute("aria-expanded") !== "true");
+      });
+      mainNav.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setMobileMenu(false)));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mainNav.classList.contains("open")) {
+          setMobileMenu(false);
+          mobileMenuBtn.focus();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 960) setMobileMenu(false);
+      });
+    }
+
     // Search form
     document.getElementById("hero-search-form").addEventListener("submit", (e) => {
       e.preventDefault();

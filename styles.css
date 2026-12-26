@@ -1252,3 +1252,120 @@ html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-m
 
 html, body { overflow-x: hidden; }
 .modal-backdrop:not(.open) { display: none !important; }
+
+/* ==================== MOBILE HEADER / NAV POLISH ==================== */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong, #C9BCA6);
+  color: var(--walnut);
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+.mobile-menu-btn .hamburger {
+  width: 18px; height: 2px; background: currentColor; position: relative; display: inline-block;
+}
+.mobile-menu-btn .hamburger::before, .mobile-menu-btn .hamburger::after {
+  content: ""; position: absolute; left: 0; width: 18px; height: 2px; background: currentColor;
+}
+.mobile-menu-btn .hamburger::before { top: -5px; }
+.mobile-menu-btn .hamburger::after { top: 5px; }
+.mobile-menu-btn[aria-expanded="true"] .hamburger { background: transparent; }
+.mobile-menu-btn[aria-expanded="true"] .hamburger::before { top: 0; transform: rotate(45deg); }
+.mobile-menu-btn[aria-expanded="true"] .hamburger::after { top: 0; transform: rotate(-45deg); }
+
+.hero-grid > * { min-width: 0; }
+.eyebrow { max-width: 100%; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .site-header { position: relative; }
+  .header-inner { flex-wrap: nowrap; position: relative; }
+  .brand { min-width: 0; }
+  .mobile-menu-btn { display: inline-flex; margin-left: auto; flex: 0 0 auto; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border, #D5CBB8);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+    padding: 10px 16px 16px;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav .nav-btn { width: 100%; text-align: left; min-height: 48px; font-size: 1rem; }
+}
+@media (max-width: 720px) {
+  .a11y-inner { padding: 4px 16px; gap: 4px 8px; }
+  .a11y-label { font-size: 0.74rem; }
+  .a11y-btn { padding: 4px 9px; min-height: 32px; font-size: 0.74rem; }
+  .a11y-controls { gap: 4px; }
+  .proto-bar-inner { padding: 6px 16px; gap: 6px; }
+  .proto-badge { font-size: 0.78rem; flex-wrap: wrap; }
+  .proto-links { flex-wrap: wrap; gap: 6px; }
+  .proto-links button { font-size: 0.76rem; padding: 4px 8px; min-height: 32px; }
+  .header-inner { padding: 8px 16px; gap: 12px; }
+  .hero { padding: 24px 0 24px; }
+  .search-shell { flex-wrap: wrap; }
+  .search-mode-select { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .search-input { flex: 1 1 140px; min-width: 0; }
+  .hero-quick-links { flex-wrap: wrap; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 360px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.1rem; }
+}
+@media (max-width: 720px) {
+  .a11y-toolbar { position: relative; }
+  .a11y-inner { flex-wrap: wrap; }
+  .a11y-label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .a11y-controls { flex-wrap: wrap; gap: 4px; }
+  .a11y-group { gap: 4px; }
+  .a11y-btn { padding: 3px 8px; min-height: 30px; }
+  .proto-links { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .brand-sub { font-size: 0.72rem; }
+}
+@media (max-width: 960px) {
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand > span:not(.brand-mark) { min-width: 0; }
+  .brand-mark { flex: 0 0 auto; }
+  .brand-sub, .brand-title { overflow-wrap: break-word; }
+}
+@media (max-width: 400px) {
+  .proto-links { width: 100%; }
+  .proto-links button { flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .brand-title { font-size: 1.05rem; }
+  .brand { gap: 8px; }
+  .mobile-menu-btn { padding: 8px 10px; }
+}
+@media (max-width: 360px) {
+  .brand-title { font-size: 0.98rem; }
+}
+@media (max-width: 360px) {
+  .header-inner { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-title { font-size: 0.9rem; white-space: nowrap; }
+  .mobile-menu-btn { padding: 8px 10px; gap: 6px; }
+}
